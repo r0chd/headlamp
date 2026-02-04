@@ -38,6 +38,14 @@ config:
   baseURL: ""
   # -- session token TTL in seconds (default is 24 hours)
   sessionTTL: 86400
+
+  # -- use service account token for authentication — WARNING: this completely disables authentication;
+  # all users will be authenticated using the service account token. Only use in trusted, isolated environments.
+  unsafe_useServiceAccountToken: false
+  # -- path to the service account token file
+  # if unsafe_useServiceAccountToken is true, this path will be used to read the service account token
+  # if not set, the default path will be used: /var/run/secrets/kubernetes.io/serviceaccount/token
+  serviceAccountTokenPath: ""
   oidc:
     # Option 1:
     # @param config.oidc.secret - OIDC secret configuration
